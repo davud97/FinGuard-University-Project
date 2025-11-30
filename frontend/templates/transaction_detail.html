@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+    <a href="{{ url_for('results') }}" class="btn" style="margin-top:16px;">Back to Results</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="margin-top:16px; margin-left:8px;">
+    Go to Dashboard
+    </a>
+
+<div class="card">
+    <h2>Transaction Detail</h2>
+    <p style="color:#6b7280;">Detailed view for a single transaction.</p>
+
+    {% if tx %}
+<table>
+<tr><th>ID</th><td>{{ tx.id }}</td></tr>
+<tr><th>Batch ID</th><td>{{ tx.batch_id }}</td></tr>
+<tr><th>Account</th><td>{{ tx.account }}</td></tr>
+<tr><th>Date</th><td>{{ tx.date }}</td></tr>
+<tr><th>Merchant</th><td>{{ tx.merchant }}</td></tr>
+<tr><th>Amount</th><td>{{ "%.2f"|format(tx.amount) }}</td></tr>
+<tr>
+    <th>Status</th>
+    <td>
+    {% if tx.label == 'fraud' %}
+        <span class="badge badge-danger">Fraud</span>
+    {% else %}
+        <span class="badge badge-success">Legit</span>
+    {% endif %}
+    </td>
+</tr>
+<tr><th>Score</th><td>{{ "%.2f"|format(tx.score) }}</td></tr>
+<tr><th>Raw data</th><td>{{ tx.raw_data }}</td></tr>
+</table>
+    {% else %}
+    <p style="color:#dc2626;">Transaction not found.</p>
+    {% endif %}
+
+    <a href="{{ url_for('results') }}" class="btn" style="margin-top:16px;">Back to Results</a>
+</div>
+{% endblock %}

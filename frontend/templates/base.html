@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{{ title if title else "FinGuard" }}</title>
+
+<!-- Main CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<!-- Quick meta/branding -->
+<meta name="theme-color" content="#1a3d7c">
+</head>
+<body>
+<!-- Loading overlay (hidden by default) -->
+<div id="loading-overlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading…</div>
+</div>
+
+<header class="topbar">
+    <div class="container row between center-y">
+    <div class="brand row center-y">
+        <div class="logo">🛡️</div>
+        <div class="brand-text">
+        <div class="brand-title">FinGuard</div>
+        <div class="brand-subtitle">AI-Powered Fraud Detection</div>
+        </div>
+    </div>
+    <nav class="nav">
+<a href="{{ url_for('home') }}" class="nav-link {% if active == 'home' %}active{% endif %}">Home</a>
+<a href="{{ url_for('upload') }}" class="nav-link {% if active == 'upload' %}active{% endif %}">Upload</a>
+<a href="{{ url_for('dashboard') }}" class="nav-link {% if active == 'dashboard' %}active{% endif %}">Dashboard</a>
+<a href="{{ url_for('results') }}" class="nav-link {% if active == 'results' %}active{% endif %}">Results</a>
+<a href="{{ url_for('help_page') }}" class="nav-link {% if active == 'help' %}active{% endif %}">Help</a>
+</nav>
+    </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="container">
+        {% for category, msg in messages %}
+        <div class="flash flash-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+{% endwith %}
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container row between center-y">
+    <small>© {{ 2025 }} FinGuard — Student Project</small>
+    <small>Version 0.1 (UI Prototype)</small>
+    </div>
+</footer>
+
+<!-- Optional: global JS helpers -->
+<script src="{{ url_for('static', filename='ui.js') }}"></script>
+</body>
+</html>
