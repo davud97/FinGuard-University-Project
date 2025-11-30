@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Transaction Detail – #{{ tx.id }}</h2>
+
+    <p>Status:
+    {% if tx.label == 'fraud' %}
+        <span class="badge badge-danger">Fraud</span>
+    {% else %}
+        <span class="badge badge-success">Legit</span>
+    {% endif %}
+    </p>
+
+    <p>Risk:
+    {% if tx.score >= 0.7 %}
+        <span class="badge badge-danger">High</span>
+    {% elif tx.score >= 0.4 %}
+        <span class="badge badge-warning">Medium</span>
+    {% else %}
+        <span class="badge badge-success">Low</span>
+    {% endif %}
+    (Score: {{ "%.2f"|format(tx.score) }})
+    </p>
+
+    <table>
+    <tr><th>Transaction ID</th><td>{{ tx.id }}</td></tr>
+    <tr><th>Account</th><td>{{ tx.account }}</td></tr>
+    <tr><th>Date</th><td>{{ tx.date }}</td></tr>
+    <tr><th>Merchant</th><td>{{ tx.merchant }}</td></tr>
+    <tr><th>Amount</th><td>{{ "%.2f"|format(tx.amount) }}</td></tr>
+    </table>
+
+    <div style="margin-top:16px;">
+    <a href="{{ url_for('results') }}" class="btn">Back to Results</a>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Open Dashboard</a>
+    </div>
+</div>
+{% endblock %}

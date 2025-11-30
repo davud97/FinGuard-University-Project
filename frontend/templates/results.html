@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card" style="margin-bottom:16px;">
+    <div class="row center-y" style="justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <div>
+        <h2 style="margin-bottom:4px;">Results Table</h2>
+        <p style="color:#6b7280; margin:0;">
+        Transactions with mock fraud labels and scores.
+        </p>
+    </div>
+    <div>
+        <label style="font-size:12px; color:#6b7280;">Upload batch</label><br/>
+        <select id="results-batch-select">
+        <option value="101">Batch #101 (latest)</option>
+        <option value="100">Batch #100</option>
+        </select>
+    </div>
+    </div>
+</div>
+    <h3>Results Table</h3>
+    <p>
+    This shows transactions with their mock fraud labels and scores.
+    (For now, this is sample data; later it will come from SQLite.)
+    </p>
+    <div class="row" style="margin-top:16px; gap:12px; flex-wrap:wrap;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    <a href="{{ url_for('help_page') }}" class="btn btn-link">Help / User Guide</a>
+</div>
+    <!-- Filters: date range, merchant, status, risk level -->
+    <form class="row center-y" style="gap:12px; margin-bottom:12px; flex-wrap:wrap;" method="get">
+    <div>
+        <label style="font-size:12px; color:#6b7280;">Start date</label><br/>
+        <input type="date" name="start" value="{{ start or '' }}">
+    </div>
+
+    <div>
+        <label style="font-size:12px; color:#6b7280;">End date</label><br/>
+        <input type="date" name="end" value="{{ end or '' }}">
+    </div>
+
+    <div>
+        <label style="font-size:12px; color:#6b7280;">Merchant</label><br/>
+        <select name="merchant">
+        <option value="">All</option>
+        {% for m in merchants %}
+            <option value="{{ m }}" {% if merchant == m %}selected{% endif %}>{{ m }}</option>
+        {% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label style="font-size:12px; color:#6b7280;">Status</label><br/>
+        <select name="status">
+        <option value="">All</option>
+        <option value="fraud" {% if status == 'fraud' %}selected{% endif %}>Fraud</option>
+        <option value="legit" {% if status == 'legit' %}selected{% endif %}>Legit</option>
+        </select>
+    </div>
+
+    <div>
+<label style="font-size:12px; color:#6b7280;">Risk level</label><br/>
+<select name="risk">
+    <option value="">All</option>
+    <option value="low" {% if risk == 'low' %}selected{% endif %}>Low (0.00 – 0.39)</option>
+    <option value="medium" {% if risk == 'medium' %}selected{% endif %}>Medium (0.40 – 0.69)</option>
+    <option value="high" {% if risk == 'high' %}selected{% endif %}>High (0.70 – 1.00)</option>
+</select>
+</div>
+
+    <button class="btn btn-secondary" type="submit">Apply</button>
+    <a href="{{ url_for('results') }}" class="btn">Clear</a>
+    </form>
+
+    <!-- Summary card: total, fraud, legit -->
+    <div class="card" style="margin-bottom:12px;">
+    <div class="row" style="gap:16px; flex-wrap:wrap;">
+        <div>
+        <div style="font-size:12px; color:#6b7280;">Total transactions</div>
+        <div style="font-size:20px; font-weight:600;">{{ summary.total }}</div>
+        </div>
+        <div>
+        <div style="font-size:12px; color:#6b7280;">Fraud</div>
+        <div style="font-size:20px; font-weight:600; color:#b91c1c;">{{ summary.fraud }}</div>
+        </div>
+        <div>
+        <div style="font-size:12px; color:#6b7280;">Legit</div>
+        <div style="font-size:20px; font-weight:600; color:#166534;">{{ summary.legit }}</div>
+        </div>
+    </div>
+    </div>
+
+    <div style="overflow:auto;">
+{% if batch %}
+<p style="margin-bottom:8px; font-size:14px; color:#4b5563;">
+    Showing results for:
+    <strong>{{ batch.filename }}</strong>
+    (uploaded {{ batch.uploaded_at }})
+</p>
+{% endif %}     
+<table>
+<thead>
+    <tr>
+    <th>ID</th>
+    <th>Account</th>
+    <th>Date</th>
+    <th>Merchant</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Risk</th>
+    <th>Score</th>
+    <th>Detail</th>
+
+    </tr>
+</thead>
+<tbody>
+    {% for tx in transactions %}
+<tr>
+    <td>{{ tx.id }}</td>
+    <td>{{ tx.account }}</td>
+    <td>{{ tx.date }}</td>
+    <td>{{ tx.merchant }}</td>
+    <td>{{ "%.2f"|format(tx.amount) }}</td>
+
+    <!-- Status column -->
+    <td>
+    {% if tx.label == 'fraud' %}
+        <span class="badge badge-danger">Fraud</span>
+    {% else %}
+        <span class="badge badge-success">Legit</span>
+    {% endif %}
+    </td>
+
+    <!-- Risk column -->
+    <td>
+    {% if tx.score >= 0.7 %}
+        <span class="badge badge-danger">High</span>
+    {% elif tx.score >= 0.4 %}
+        <span class="badge badge-warning">Medium</span>
+    {% else %}
+        <span class="badge badge-success">Low</span>
+    {% endif %}
+    </td>
+
+    <!-- Score column -->
+    <td>{{ "%.2f"|format(tx.score) }}</td>
+
+    <!-- Detail column -->
+    <td>
+    <a href="{{ url_for('transaction_detail', tx_id=tx.id) }}">View</a>
+    </td>
+</tr>
+{% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

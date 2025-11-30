@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>User Guide</h2>
+    <p style="color:#6b7280;">How to use the FinGuard Web App.</p>
+
+    <ol style="line-height:1.6;">
+    <li><strong>Upload:</strong> Go to the <em>Upload</em> page and select a CSV/XLSX file with transactions.</li>
+    <li><strong>Validation:</strong> If the file is not valid, an error message will be shown and you can re-upload.</li>
+    <li><strong>Dashboard:</strong> After a valid upload, open the <em>Dashboard</em> to view fraud charts (pie/bar).</li>
+    <li><strong>Filters:</strong> Use the filters to focus on specific dates, merchants, or statuses (fraud/legit).</li>
+    <li><strong>Results:</strong> Open the <em>Results</em> page to see the full transaction table and open details.</li>
+    <li><strong>Details:</strong> Click <em>View</em> in the results table to inspect a single transaction.</li>
+    </ol>
+
+    <p style="margin-top:16px; color:#6b7280;">
+    This guide provides a quick overview of how to navigate and use the FinGuard web application.
+    </p>
+</div>
+{% endblock %}

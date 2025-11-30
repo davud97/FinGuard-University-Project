@@ -1,0 +1,18 @@
+paths:
+  raw_data: "data/raw/transactions.csv"
+  cleaned_data: "data/processed/transactions_clean.csv"
+  logs_dir: "logs"
+  models_dir: "models"
+
+data:
+  n_rows: 1000
+  fraud_rate: 0.04
+
+columns:
+  id: "transaction_id"
+  amount: "amount"
+  merchant: "merchant"
+  location: "location"
+  card_type: "card_type"
+  time: "time"
+  label: "is_fraud"
